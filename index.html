@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Ivana Janeth</title>
+    <style>
+        :root {
+            --lila: #e0c3fc;
+            --rosa: #fbc2eb;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            width: 100%; height: 100%;
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+            background-color: var(--lila);
+        }
+
+        /* FONDO DINÁMICO MEJORADO */
+        .background-base {
+            position: fixed;
+            width: 100%; height: 100%;
+            background: linear-gradient(-45deg, var(--lila), var(--rosa), #ffffff, var(--rosa));
+            background-size: 400% 400%;
+            animation: gradientBG 12s ease infinite;
+            z-index: -1;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* PANTALLA 1: BOTÓN */
+        #intro-screen {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            transition: opacity 0.8s;
+        }
+
+        #start-button {
+            padding: 18px 35px;
+            font-size: 20px;
+            background: white;
+            border: none;
+            border-radius: 50px;
+            color: #d880b3;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            animation: pulse 1.5s infinite;
+            font-weight: bold;
+            z-index: 10;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.7; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* PANTALLA 2: BODA */
+        #wedding-screen {
+            display: none;
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: url('b4ee15dfabca8ac79fda7e68586dc787.jpg') no-repeat center center;
+            background-size: cover;
+            opacity: 0;
+            transition: opacity 1.5s;
+        }
+
+        .corner-text {
+            position: absolute;
+            bottom: 25px;
+            right: 25px;
+            color: white;
+            font-size: 1.2rem;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.7);
+        }
+
+        /* HOJAS CAYENDO */
+        .leaf {
+            position: absolute;
+            width: 10px; height: 10px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 0 80% 0 80%;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-5vh) rotate(0deg); }
+            100% { transform: translateY(105vh) rotate(360deg); }
+        }
+
+        /* PANTALLA 3: FINAL */
+        #final-screen {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 2s;
+        }
+
+        #final-screen h1 {
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            padding: 0 20px;
+            text-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        /* HILOS SVG */
+        #drawing-svg {
+            width: 70%;
+            max-width: 300px;
+        }
+
+        .path-thread {
+            fill: none;
+            stroke: white;
+            stroke-width: 2;
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+        }
+
+        .draw-anim {
+            animation: drawLine 6s forwards ease-in-out;
+        }
+
+        @keyframes drawLine {
+            to { stroke-dashoffset: 0; }
+        }
+
+        /* PARTÍCULAS MINECRAFT */
+        .pixel {
+            position: absolute;
+            width: 12px; height: 12px;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-base"></div>
+
+    <div id="intro-screen">
+        <button id="start-button">Buenos Días Pecas</button>
+    </div>
+
+    <div id="wedding-screen">
+        <div class="corner-text">Te Quiero 3 Millones</div>
+    </div>
+
+    <div id="final-screen">
+        <h1>Feliz Lunes<br>Amor</h1>
+        <svg id="drawing-svg" viewBox="0 0 100 100">
+            <path id="thread" class="path-thread" d="M20,40 C30,30 40,30 45,45 M80,40 C70,30 60,30 55,45 M50,45 L50,50 M50,80 C20,65 10,45 10,30 C10,15 30,10 50,25 C70,10 90,15 90,30 C90,45 80,65 50,80" />
+        </svg>
+    </div>
+
+    <audio id="mainMusic" src="in_the_pool.mp3"></audio>
+
+    <script>
+    const music = document.getElementById('mainMusic');
+    const btn = document.getElementById('start-button');
+    
+    btn.addEventListener('click', () => {
+        // FORZAR AUDIO (Truco para móviles)
+        music.load(); // Recarga el archivo por si acaso
+        music.currentTime = 20; // Salta al minuto 2
+        
+        // Intentar reproducir y atrapar el error si ocurre
+        const playPromise = music.play();
+
+        if (playPromise !== undefined) {
+            playPromise.then(_ => {
+                console.log("Música iniciada correctamente");
+            }).catch(error => {
+                // Si falla, te avisará con un mensaje en la pantalla
+                alert("Error de audio: Asegúrate que el archivo se llama exactamente in_the_pool.mp3 y está en la misma carpeta.");
+            });
+        }
+
+        // Detener en minuto 3
+        music.ontimeupdate = () => {
+            if (music.currentTime >= 180) {
+                music.pause();
+            }
+        };
+
+        // --- Resto de la animación ---
+        createExplosion(window.innerWidth / 2, window.innerHeight / 2);
+
+        setTimeout(() => {
+            document.getElementById('intro-screen').style.display = 'none';
+            const wed = document.getElementById('wedding-screen');
+            wed.style.display = 'block';
+            setTimeout(() => wed.style.opacity = 1, 100);
+            startLeaves();
+        }, 400);
+
+        setTimeout(() => {
+            const wed = document.getElementById('wedding-screen');
+            wed.style.opacity = 0;
+            setTimeout(() => {
+                wed.style.display = 'none';
+                const fin = document.getElementById('final-screen');
+                fin.style.display = 'flex';
+                setTimeout(() => {
+                    fin.style.opacity = 1;
+                    document.getElementById('thread').classList.add('draw-anim');
+                }, 100);
+            }, 1500);
+        }, 10000);
+    });
+
+    // Funciones de apoyo (Explosión y Hojas)
+    function createExplosion(x, y) {
+        for (let i = 0; i < 30; i++) {
+            const p = document.createElement('div');
+            p.className = 'pixel';
+            p.style.left = x + 'px';
+            p.style.top = y + 'px';
+            p.style.background = '#ffffff';
+            document.body.appendChild(p);
+            const angle = Math.random() * Math.PI * 2;
+            const speed = Math.random() * 6 + 4;
+            let vx = Math.cos(angle) * speed;
+            let vy = Math.sin(angle) * speed;
+            let move = setInterval(() => {
+                p.style.left = (parseFloat(p.style.left) + vx) + 'px';
+                p.style.top = (parseFloat(p.style.top) + vy) + 'px';
+                vy += 0.3;
+                if (parseFloat(p.style.top) > window.innerHeight) { p.remove(); clearInterval(move); }
+            }, 20);
+        }
+    }
+
+    function startLeaves() {
+        setInterval(() => {
+            if(document.getElementById('wedding-screen').style.display === 'block') {
+                const l = document.createElement('div');
+                l.className = 'leaf';
+                l.style.left = Math.random() * 100 + 'vw';
+                l.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                document.body.appendChild(l);
+                setTimeout(() => l.remove(), 5000);
+            }
+        }, 400);
+    }
+</script>
+</body>
+</html>
